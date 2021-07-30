@@ -1,5 +1,3 @@
-# TileDB queries with TileDB-Cloud-JS
-
 TileDB uses [capnproto](https://capnproto.org/) serialization, in order to enable TileDB queries from the browser we should serialize data to capnproto with the help of [capnp-ts](https://github.com/jdiaz5513/capnp-ts), a plugin that compiles capnproto schema files to typescript.
 
 After compiling the [Query schema](https://github.com/TileDB-Inc/TileDB/blob/dev/tiledb/sm/serialization/tiledb-rest.capnp#L409), we can create our own functions to serialize and deseriliaze the query object.
