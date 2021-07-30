@@ -15,7 +15,13 @@ we get a response buffer back which contains:
 2. Query object (serialized in capnproto), which will give us information regarding the attributes.
 3. Raw buffers with all the attribute results.
 
-![image](https://user-images.githubusercontent.com/33217757/127665901-2e003f94-98d3-46e3-83c8-8489606aa9fa.png)
+<p align = "center">
+<img src="https://user-images.githubusercontent.com/33217757/127665901-2e003f94-98d3-46e3-83c8-8489606aa9fa.png" />
+</p>
+<p align ="center">
+Fig.1 - Representation of the response from the server <br />
+</p>
+
 
 Skipping the first 8 bytes, we can deserialize the rest of the buffer and get back the Query object. The query object provides information regarding the sizes of the attributes at the end of the buffer. Inspecting the `attributeBufferHeaders` we can see there are 2 fixed-length attributes, **a5** is 8 bytes long and **a4** is 12.
 
@@ -94,8 +100,12 @@ The next N bytes (where N is equal to varLenBufferSizeInBytes from the attribute
 },
 ```
 
-![image](https://user-images.githubusercontent.com/33217757/127666652-6c3b7a72-1897-4045-9472-eff94796efbf.png)
-
+<p align = "center">
+<img src="https://user-images.githubusercontent.com/33217757/127666652-6c3b7a72-1897-4045-9472-eff94796efbf.png" />
+</p>
+<p align ="center">
+Fig.2 - The first N bytes of a var-length attribute will be a Uint64 array with the offsets <br />
+</p>
 
 ### Nullable Attributes
 
@@ -116,4 +126,10 @@ For nullable attributes the last N bytes (where N is equal to validityLenBufferS
 }
 ```
 
-![image](https://user-images.githubusercontent.com/33217757/127667163-82d7b783-339d-4c19-bdcc-75451a84beb0.png)
+<p align = "center">
+<img src="https://user-images.githubusercontent.com/33217757/127667163-82d7b783-339d-4c19-bdcc-75451a84beb0.png" />
+</p>
+<p align ="center">
+Fig.3 - The last N bytes (N equal to validityLenBufferSizeInBytes from attributeBufferHeader) of a nullable attribute is a Uint8 array with zeros & ones (zeros representing nulls) <br />
+</p>
+
