@@ -5,7 +5,7 @@ After compiling the [Query schema](https://github.com/TileDB-Inc/TileDB/blob/dev
 
 ### REST call to get the Query
 
-The query submit route requires the user to POST a query object serialized in capnproto. The required fields for a query submit are `ranges` and the `layout`. We can create a query object from the user data and serialize it to capnproto in order to make the request.
+To query an array, the user should provide the ranges and the layout. We can create a query object from the user data and serialize it to capnproto in order to make the request.
 
 
 After serializing a Query object and making a call to `/v2/arrays/{namespace}/{array}/query/submit`
